@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-palette="pine" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#EEF2EF" />
+    <meta name="robots" content="index, follow" />
+    <title>Varun Verma — Creative Technologist &amp; Digital Builder</title>
+    <meta
+      name="description"
+      content="Explore the digital products, software projects, AI workflows, financial systems, and creative technology work of Varun Verma."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Varun Verma — Creative Technologist &amp; Digital Builder" />
+    <meta
+      property="og:description"
+      content="A multidisciplinary digital builder working across web &amp; software, AI &amp; automation, data &amp; finance systems, and brand &amp; UI design."
+    />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Varun Verma — Creative Technologist &amp; Digital Builder" />
+    <meta
+      name="twitter:description"
+      content="Explore the digital products, software projects, AI workflows, financial systems, and creative technology work of Varun Verma."
+    />
+    <link rel="canonical" href="https://your-domain.example/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var p = localStorage.getItem('vv_palette');
+          var t = localStorage.getItem('vv_theme');
+          var validPalettes = ['pine', 'cobalt', 'amber'];
+          var validThemes = ['light', 'dark'];
+          if (p && validPalettes.indexOf(p) !== -1) {
+            document.documentElement.setAttribute('data-palette', p);
+          }
+          if (t && validThemes.indexOf(t) !== -1) {
+            document.documentElement.setAttribute('data-theme', t);
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

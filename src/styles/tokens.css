@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-serif-luxury: "Playfair Display", Georgia, serif;
+}
+
+/* =========================================================
+   PALETTE 1 — PINE & VERMILION (Default)
+   ========================================================= */
+:root,
+[data-palette="pine"][data-theme="light"] {
+  --bg: #EEF2EF;
+  --surface: #FFFFFF;
+  --surface-2: #E1E9E3;
+  --text: #0D1F1A;
+  --muted: #4A5F58;
+  --accent: #D94E28;
+  --accent-contrast: #FFFFFF;
+  --secondary: #145A4A;
+  --secondary-contrast: #FFFFFF;
+  --border: rgba(13, 31, 26, 0.13);
+  --border-strong: rgba(13, 31, 26, 0.26);
+  --grid-line: rgba(13, 31, 26, 0.045);
+  --shadow-soft: 0 18px 40px -24px rgba(13, 31, 26, 0.22);
+  --shadow-elevated: 0 28px 60px -28px rgba(13, 31, 26, 0.30);
+}
+
+[data-palette="pine"][data-theme="dark"] {
+  --bg: #08120F;
+  --surface: #0F1E1A;
+  --surface-2: #162B25;
+  --text: #EDF3EF;
+  --muted: #94ABA3;
+  --accent: #F0643C;
+  --accent-contrast: #08120F;
+  --secondary: #34D399;
+  --secondary-contrast: #08120F;
+  --border: rgba(237, 243, 239, 0.12);
+  --border-strong: rgba(237, 243, 239, 0.24);
+  --grid-line: rgba(237, 243, 239, 0.04);
+  --shadow-soft: 0 18px 40px -24px rgba(0, 0, 0, 0.65);
+  --shadow-elevated: 0 28px 64px -26px rgba(0, 0, 0, 0.8);
+}
+
+/* =========================================================
+   PALETTE 2 — COBALT & ALABASTER
+   ========================================================= */
+[data-palette="cobalt"][data-theme="light"] {
+  --bg: #F2F5FA;
+  --surface: #FFFFFF;
+  --surface-2: #E3EAF5;
+  --text: #0B1221;
+  --muted: #4A5975;
+  --accent: #1D4ED8;
+  --accent-contrast: #FFFFFF;
+  --secondary: #0F766E;
+  --secondary-contrast: #FFFFFF;
+  --border: rgba(11, 18, 33, 0.12);
+  --border-strong: rgba(11, 18, 33, 0.24);
+  --grid-line: rgba(11, 18, 33, 0.045);
+  --shadow-soft: 0 18px 40px -24px rgba(11, 18, 33, 0.18);
+  --shadow-elevated: 0 28px 60px -28px rgba(11, 18, 33, 0.26);
+}
+
+[data-palette="cobalt"][data-theme="dark"] {
+  --bg: #070C17;
+  --surface: #0E1628;
+  --surface-2: #16223C;
+  --text: #EDF2FA;
+  --muted: #93A4C2;
+  --accent: #60A5FA;
+  --accent-contrast: #070C17;
+  --secondary: #2DD4BF;
+  --secondary-contrast: #070C17;
+  --border: rgba(237, 242, 250, 0.12);
+  --border-strong: rgba(237, 242, 250, 0.24);
+  --grid-line: rgba(237, 242, 250, 0.04);
+  --shadow-soft: 0 18px 40px -24px rgba(0, 0, 0, 0.7);
+  --shadow-elevated: 0 28px 64px -26px rgba(0, 0, 0, 0.82);
+}
+
+/* =========================================================
+   PALETTE 3 — AMBER & CHARCOAL
+   ========================================================= */
+[data-palette="amber"][data-theme="light"] {
+  --bg: #F5F2EC;
+  --surface: #FFFFFF;
+  --surface-2: #EAE4D8;
+  --text: #191614;
+  --muted: #5C544B;
+  --accent: #B45309;
+  --accent-contrast: #FFFFFF;
+  --secondary: #3F3F46;
+  --secondary-contrast: #FFFFFF;
+  --border: rgba(25, 22, 20, 0.13);
+  --border-strong: rgba(25, 22, 20, 0.26);
+  --grid-line: rgba(25, 22, 20, 0.045);
+  --shadow-soft: 0 18px 40px -24px rgba(25, 22, 20, 0.2);
+  --shadow-elevated: 0 28px 60px -28px rgba(25, 22, 20, 0.28);
+}
+
+[data-palette="amber"][data-theme="dark"] {
+  --bg: #100E0C;
+  --surface: #1A1613;
+  --surface-2: #26201B;
+  --text: #F5F1EB;
+  --muted: #ADA398;
+  --accent: #F59E0B;
+  --accent-contrast: #100E0C;
+  --secondary: #D6D3D1;
+  --secondary-contrast: #100E0C;
+  --border: rgba(245, 241, 235, 0.12);
+  --border-strong: rgba(245, 241, 235, 0.24);
+  --grid-line: rgba(245, 241, 235, 0.038);
+  --shadow-soft: 0 18px 40px -24px rgba(0, 0, 0, 0.72);
+  --shadow-elevated: 0 28px 64px -26px rgba(0, 0, 0, 0.84);
+}
