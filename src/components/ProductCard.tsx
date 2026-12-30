@@ -51,9 +51,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             <div className="flex flex-wrap items-center gap-2 mb-4">
               <span
                 className="font-mono-meta text-xs px-2 py-0.5 border"
-                style={{ borderColor: product.accentHex, color: product.accentHex }}
+                style={{ borderColor: 'var(--border-strong)', color: 'var(--text)' }}
               >
-                {product.code} / {product.status}
+                Product {product.code}
               </span>
               <span className="font-mono-meta text-[10px]" style={{ color: 'var(--muted)' }}>
                 {product.year}
@@ -134,10 +134,22 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium border transition-colors hover:opacity-80"
-                style={{ borderColor: product.accentHex, color: product.accentHex }}
+                style={{ borderColor: product.accentHex, color: 'var(--accent-text)' }}
               >
                 Live Product
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            )}
+            {product.githubUrl && (
+              <a
+                href={product.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium border transition-colors hover:opacity-80"
+                style={{ borderColor: 'var(--border-strong)', color: 'var(--text)' }}
+              >
+                GitHub
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </a>
             )}
           </div>

@@ -93,21 +93,37 @@ export const CaseStudyModal: React.FC = () => {
               {item.description}
             </p>
 
-            {item.liveUrl && (
-              <div className="mt-5 flex flex-wrap gap-3">
-                <a
-                  href={item.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium transition-opacity hover:opacity-90"
-                  style={{ backgroundColor: item.accentHex, color: '#FFFFFF' }}
-                >
-                  {item.liveUrlLabel ?? 'Visit Live Product'}
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
-                <span className="self-center font-mono text-[11px]" style={{ color: 'var(--muted)' }}>
-                  Verified URL: {item.liveUrl}
-                </span>
+            {(item.liveUrl || item.githubUrl) && (
+              <div className="mt-5 flex flex-wrap gap-3 items-center">
+                {item.liveUrl && (
+                  <a
+                    href={item.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium transition-opacity hover:opacity-90"
+                    style={{ backgroundColor: item.accentHex, color: '#FFFFFF' }}
+                  >
+                    {item.liveUrlLabel ?? 'Visit Live Product'}
+                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  </a>
+                )}
+                {item.githubUrl && (
+                  <a
+                    href={item.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium border transition-colors hover:opacity-80"
+                    style={{ borderColor: 'var(--border-strong)', color: 'var(--text)' }}
+                  >
+                    View Source on GitHub
+                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  </a>
+                )}
+                {item.liveUrl && (
+                  <span className="self-center font-mono text-[11px]" style={{ color: 'var(--muted)' }}>
+                    Verified URL: {item.liveUrl}
+                  </span>
+                )}
               </div>
             )}
           </div>

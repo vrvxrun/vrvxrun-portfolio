@@ -15,7 +15,8 @@ import { Timeline, type TimelineEntry } from '../components/Timeline';
 export const EducationPage: React.FC = () => {
   useDocumentTitle(
     'Education & Roadmap — Varun Verma | LPU, MDCA & GSA',
-    'Editorial education timeline covering BCA at LPU (DE1124), MDCA, Class XII, Google Student Ambassador 2026, and the 2027 Learning Roadmap.'
+    'Editorial education timeline covering BCA at LPU (DE1124), MDCA, Class XII, Google Student Ambassador 2026, and the 2027 Learning Roadmap.',
+    { canonicalPath: '/education' }
   );
 
   const bca = EDUCATION_DATA[0];
@@ -47,22 +48,26 @@ export const EducationPage: React.FC = () => {
               </p>
               <p className="font-mono font-semibold text-sm">{ed.programmeCode}</p>
             </div>
-            <div className="p-3 border hairline-border" style={{ backgroundColor: 'var(--surface-2)' }}>
-              <p className="font-mono-meta text-[9px] mb-1" style={{ color: 'var(--muted)' }}>
-                Study Mode
-              </p>
-              <p className="text-xs leading-snug" style={{ color: 'var(--muted)' }}>
-                {ed.studyMode}
-              </p>
-            </div>
-            <div className="p-3 border hairline-border" style={{ backgroundColor: 'var(--surface-2)' }}>
-              <p className="font-mono-meta text-[9px] mb-1" style={{ color: 'var(--muted)' }}>
-                Exam Centre
-              </p>
-              <p className="text-xs leading-snug" style={{ color: 'var(--muted)' }}>
-                {ed.examCentre}
-              </p>
-            </div>
+            {ed.studyMode && (
+              <div className="p-3 border hairline-border" style={{ backgroundColor: 'var(--surface-2)' }}>
+                <p className="font-mono-meta text-[9px] mb-1" style={{ color: 'var(--muted)' }}>
+                  Study Mode
+                </p>
+                <p className="text-xs leading-snug" style={{ color: 'var(--text)' }}>
+                  {ed.studyMode}
+                </p>
+              </div>
+            )}
+            {ed.examCentre && (
+              <div className="p-3 border hairline-border" style={{ backgroundColor: 'var(--surface-2)' }}>
+                <p className="font-mono-meta text-[9px] mb-1" style={{ color: 'var(--muted)' }}>
+                  Exam Centre
+                </p>
+                <p className="text-xs leading-snug" style={{ color: 'var(--text)' }}>
+                  {ed.examCentre}
+                </p>
+              </div>
+            )}
           </div>
         )}
 

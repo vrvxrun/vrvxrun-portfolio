@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { AdminDrawer } from '../components/AdminDrawer';
 import { CaseStudyModal } from '../components/CaseStudyModal';
 import { CommandPalette } from '../components/CommandPalette';
 import { Footer } from '../components/Footer';
@@ -13,7 +12,6 @@ export const MainLayout: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { pathname } = useLocation();
 
-  // Scroll to top when navigating between pages
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, [pathname]);
@@ -40,7 +38,6 @@ export const MainLayout: React.FC = () => {
       <MobileMenu open={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
       <CommandPalette />
       <CaseStudyModal />
-      <AdminDrawer />
       <Toast />
     </div>
   );

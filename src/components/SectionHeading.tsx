@@ -27,7 +27,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
             className="font-mono-meta text-xs px-2 py-0.5 border"
             style={{
               borderColor: 'var(--accent)',
-              color: 'var(--accent)',
+              color: 'var(--accent-text)',
             }}
           >
             {number}

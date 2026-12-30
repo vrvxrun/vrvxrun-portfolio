@@ -10,7 +10,8 @@ import { SectionHeading } from '../components/SectionHeading';
 export const ProductsPage: React.FC = () => {
   useDocumentTitle(
     'Products — Varun Verma | Flagship Digital Products',
-    'Explore five flagship digital products built by Varun Verma: Chapterly 2.0, Finbuz, PI & PO Generator Pro, LARK CLOTHING .CO, and Agents.Ai Hub.'
+    'Explore five flagship digital products built by Varun Verma: Chapterly 2.0, Finbuz, PI & PO Generator Pro, LARK CLOTHING .CO, and Agents.Ai Hub.',
+    { canonicalPath: '/products' }
   );
 
   const [selectedCategory, setSelectedCategory] = useState<PortfolioCategory | 'All'>('All');

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { Menu, Search } from 'lucide-react';
-import { NAV_ITEMS } from '../data/portfolioData';
+import { NAV_ITEMS, PROFILE_DATA } from '../data/portfolioData';
 import { usePreferences } from '../hooks/usePreferences';
 import { PaletteSwitcher } from './PaletteSwitcher';
 import { ThemeToggle } from './ThemeToggle';
@@ -11,7 +11,7 @@ interface NavbarProps {
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenMobileMenu }) => {
-  const { setCommandPaletteOpen, effectiveProfile } = usePreferences();
+  const { setCommandPaletteOpen } = usePreferences();
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -34,11 +34,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenMobileMenu }) => {
       }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 h-16 flex items-center justify-between gap-4">
-        {/* Editable Monogram / Brand */}
+        {/* Monogram / Brand */}
         <Link
           to="/"
           className="inline-flex items-center gap-2.5 shrink-0 group"
-          aria-label="Varun Verma — Home"
+          aria-label={`${PROFILE_DATA.name} — Home`}
         >
           <span
             className="w-8 h-8 flex items-center justify-center font-display font-bold text-xs tracking-tight border transition-colors"
@@ -48,10 +48,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenMobileMenu }) => {
               borderColor: 'var(--text)',
             }}
           >
-            {effectiveProfile.monogram}
+            {PROFILE_DATA.monogram}
           </span>
           <span className="hidden sm:inline font-display font-semibold text-sm tracking-tight whitespace-nowrap">
-            Varun Verma
+            {PROFILE_DATA.name}
           </span>
         </Link>
 
@@ -64,11 +64,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenMobileMenu }) => {
               end={item.path === '/'}
               className={({ isActive }) =>
                 `relative px-2.5 xl:px-3 py-1.5 text-[13px] font-medium whitespace-nowrap transition-colors ${
-                  isActive ? 'opacity-100' : 'opacity-70 hover:opacity-100'
+                  isActive ? 'opacity-100' : 'opacity-80 hover:opacity-100'
                 }`
               }
               style={({ isActive }) => ({
-                color: isActive ? 'var(--accent)' : 'var(--text)',
+                color: isActive ? 'var(--accent-text)' : 'var(--text)',
               })}
             >
               {({ isActive }) => (
@@ -87,7 +87,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenMobileMenu }) => {
           ))}
         </nav>
 
-        {/* Controls */}
+        {/* Global Controls — exclusive home for theme toggle & compact palette popover */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
@@ -116,10 +116,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenMobileMenu }) => {
             </kbd>
           </button>
 
-          <div className="hidden sm:flex items-center gap-1.5">
-            <PaletteSwitcher />
-            <ThemeToggle compact />
-          </div>
+          <PaletteSwitcher />
+          <ThemeToggle compact />
 
           <button
             type="button"

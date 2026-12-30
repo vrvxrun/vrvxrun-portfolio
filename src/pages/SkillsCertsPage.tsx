@@ -30,7 +30,8 @@ import { SkillGroup } from '../components/SkillGroup';
 export const SkillsCertsPage: React.FC = () => {
   useDocumentTitle(
     'Skills & Certifications — Varun Verma | Capabilities Matrix',
-    'Interactive capability charts, 12 self-assessed skills across four disciplines, and verified certification listings linked to Varun Verma’s projects.'
+    'Interactive capability charts, 12 self-assessed skills across four disciplines, and verified certification listings linked to Varun Verma’s projects.',
+    { canonicalPath: '/skills-certs' }
   );
 
   const { palette, theme } = usePreferences();

@@ -1,38 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Replace https://your-domain.example with your deployed production URL -->
   <url>
-    <loc>https://your-domain.example/</loc>
+    <loc>https://vrvarun.pages.dev/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://your-domain.example/products</loc>
+    <loc>https://vrvarun.pages.dev/products</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://your-domain.example/projects</loc>
+    <loc>https://vrvarun.pages.dev/projects</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://your-domain.example/skills-certs</loc>
+    <loc>https://vrvarun.pages.dev/skills-certs</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://your-domain.example/education</loc>
+    <loc>https://vrvarun.pages.dev/education</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://your-domain.example/resume</loc>
+    <loc>https://vrvarun.pages.dev/resume</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://your-domain.example/contact</loc>
+    <loc>https://vrvarun.pages.dev/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

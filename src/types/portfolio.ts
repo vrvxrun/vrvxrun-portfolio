@@ -17,21 +17,6 @@ export interface PaletteDefinition {
   };
 }
 
-export interface EditableProfileOverrides {
-  monogram: string;
-  headline: string;
-  intro: string;
-  email: string;
-  phone: string;
-  linkedinUrl: string;
-  githubUrl: string;
-  instagramUrl: string;
-  experienceRole: string;
-  experienceOrg: string;
-  experienceLocation: string;
-  experienceStart: string;
-}
-
 export interface ProfileData {
   name: string;
   age: number;
@@ -42,8 +27,6 @@ export interface ProfileData {
   roleTags: string[];
   headline: string;
   intro: string;
-  emailPlaceholder: string;
-  phonePlaceholder: string;
   availabilityNote: string;
   socialLinks: {
     email: string;
@@ -120,6 +103,8 @@ export interface CertificationItem {
   year: string;
   category: PortfolioCategory;
   credentialCode?: string;
+  verificationUrl?: string;
+  imagePath?: string; // e.g., "/cert-name.png" stored in public/
   group: 'Core Listed' | 'Additional Completed';
   summary: string;
 }
@@ -156,6 +141,8 @@ export interface PortfolioWorkItem {
   relatedCertifications: string[]; // certification IDs
   liveUrl?: string;
   liveUrlLabel?: string;
+  githubUrl?: string;
+  imagePath?: string; // Optional custom image path in public/, e.g., "/project-name.png"
   typographyNote?: string;
   imageKey: 'chapterly' | 'finbuz' | 'pipo' | 'lark' | 'agents' | 'expense' | 'command' | 'email' | 'sales';
   mockupDisclaimer: string;

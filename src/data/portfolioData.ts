@@ -101,15 +101,12 @@ export const PROFILE_DATA: ProfileData = {
   headline: 'Building digital experiences where technology meets systems and creativity.',
   intro:
     'I build digital products and practical systems at the intersection of technology, AI, data, finance, and design. My work focuses on turning ideas and operational problems into structured, usable digital experiences.',
-  emailPlaceholder: 'Add verified email via Studio Editor or portfolioData.ts',
-  phonePlaceholder: 'Not listed publicly (editable placeholder)',
   availabilityNote: 'Open to employment, product collaborations & systems consulting.',
-  // Intentionally empty placeholders so zero personal details or URLs are fabricated.
-  // Update directly here or via the in-app Studio Editor (saved locally in browser).
+  // Public contact & social links — edit via /admin export and commit portfolioData.ts to main.
   socialLinks: {
     email: '',
     linkedin: '',
-    github: '',
+    github: 'https://github.com/vrvxrun',
     instagram: '',
   },
 };
@@ -187,8 +184,8 @@ export const EDUCATION_DATA: EducationItem[] = [
     durationOrBatch: 'Batch 2026–29',
     status: 'Active',
     programmeCode: 'DE1124',
-    studyMode: 'Editable in Studio Editor (confirm exact mode)',
-    examCentre: 'Editable in Studio Editor (confirm exam centre)',
+    studyMode: '',
+    examCentre: '',
     details: [
       'Undergraduate computer applications degree aligned with software engineering, data systems, and computing fundamentals.',
       'Programme code DE1124 — Batch 2026–29.',

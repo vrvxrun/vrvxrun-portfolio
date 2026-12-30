@@ -16,7 +16,8 @@ import { ProjectCard } from '../components/ProjectCard';
 export const ProjectsPage: React.FC = () => {
   useDocumentTitle(
     'Projects Archive — Varun Verma | Cross-Linked Works',
-    'Search and filter Varun Verma’s flagship digital products and substantive projects by category, skill, and certification.'
+    'Search and filter Varun Verma’s flagship digital products and substantive projects by category, skill, and certification.',
+    { canonicalPath: '/projects' }
   );
 
   const [searchParams, setSearchParams] = useSearchParams();

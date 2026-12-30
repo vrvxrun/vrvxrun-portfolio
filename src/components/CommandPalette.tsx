@@ -8,7 +8,6 @@ import {
   Moon,
   Palette,
   Search,
-  SlidersHorizontal,
   Sparkles,
   Sun,
   X,
@@ -43,7 +42,6 @@ const CommandPalettePanel: React.FC = () => {
     palette,
     theme,
     toggleTheme,
-    setAdminOpen,
   } = usePreferences();
 
   const [query, setQuery] = useState('');
@@ -112,7 +110,7 @@ const CommandPalettePanel: React.FC = () => {
 
     const paletteActions: CommandAction[] = PALETTES.map((p) => ({
       id: `pal-${p.id}`,
-      group: 'Studio Appearance',
+      group: 'Appearance',
       label: `Palette: ${p.name}`,
       subtitle: palette === p.id ? 'Currently active' : p.tagline,
       keywords: `palette theme colour color ${p.name} ${p.id}`,
@@ -123,21 +121,12 @@ const CommandPalettePanel: React.FC = () => {
     const utilityActions: CommandAction[] = [
       {
         id: 'toggle-theme',
-        group: 'Studio Appearance',
+        group: 'Appearance',
         label: `Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`,
         subtitle: `Currently in ${theme} mode`,
         keywords: 'theme dark light mode toggle appearance',
         icon: theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />,
         run: () => toggleTheme(),
-      },
-      {
-        id: 'open-admin',
-        group: 'Studio Appearance',
-        label: 'Open Studio Editor (Editable Placeholders)',
-        subtitle: 'Edit monogram, email, socials, and current experience locally',
-        keywords: 'admin editor profile monogram email social links experience edit',
-        icon: <SlidersHorizontal className="w-4 h-4" />,
-        run: () => setAdminOpen(true),
       },
     ];
 
@@ -150,7 +139,7 @@ const CommandPalettePanel: React.FC = () => {
       ...paletteActions,
       ...utilityActions,
     ];
-  }, [navigate, openCaseStudy, palette, setPalette, theme, toggleTheme, setAdminOpen]);
+  }, [navigate, openCaseStudy, palette, setPalette, theme, toggleTheme]);
 
   const filtered = useMemo(() => {
     const q = query.trim();
@@ -217,7 +206,7 @@ const CommandPalettePanel: React.FC = () => {
         }}
       >
         <div className="flex items-center gap-3 px-4 h-14 border-b hairline-border">
-          <Search className="w-4 h-4 shrink-0" style={{ color: 'var(--accent)' }} />
+          <Search className="w-4 h-4 shrink-0" style={{ color: 'var(--accent-text)' }} />
           <input
             ref={inputRef}
             type="text"
@@ -277,7 +266,7 @@ const CommandPalettePanel: React.FC = () => {
                         className="w-8 h-8 flex items-center justify-center border shrink-0"
                         style={{
                           borderColor: active ? 'var(--accent)' : 'var(--border)',
-                          color: active ? 'var(--accent)' : 'var(--muted)',
+                          color: active ? 'var(--accent-text)' : 'var(--muted)',
                           backgroundColor: 'var(--surface)',
                         }}
                       >

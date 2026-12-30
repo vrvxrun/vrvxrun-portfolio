@@ -7,9 +7,8 @@ import {
   BookOpen,
   ChevronDown,
   Clock,
-  Crosshair,
+  FileText,
   MapPin,
-  Palette,
 } from 'lucide-react';
 import heroEditorialImg from '../assets/hero-editorial.jpg';
 import {
@@ -17,31 +16,27 @@ import {
   CERTIFICATIONS_DATA,
   FLAGSHIP_PRODUCTS,
   MARQUEE_WORDS,
-  PALETTES,
   PROFILE_DATA,
   SKILLS_DATA,
 } from '../data/portfolioData';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useInView } from '../hooks/useInView';
 import { useISTClock } from '../hooks/useISTClock';
-import { useMouseCoords } from '../hooks/useMouseCoords';
 import { usePreferences } from '../hooks/usePreferences';
 import { buildProjectsFilterUrl, getWorksForCategory } from '../utils/filterUtils';
 import { CategoryBadge } from '../components/CategoryBadge';
-import { PaletteSwitcher } from '../components/PaletteSwitcher';
 import { ProductArtwork } from '../components/ProductArtwork';
 import { SectionHeading } from '../components/SectionHeading';
-import { ThemeToggle } from '../components/ThemeToggle';
 
 export const HomePage: React.FC = () => {
   useDocumentTitle(
     'Varun Verma — Creative Technologist & Digital Builder',
-    'Explore the digital products, software projects, AI workflows, financial systems, and creative technology work of Varun Verma.'
+    'Explore the digital products, software projects, AI workflows, financial systems, and creative technology work of Varun Verma.',
+    { canonicalPath: '/' }
   );
 
-  const { effectiveProfile, palette, theme, openCaseStudy } = usePreferences();
+  const { openCaseStudy } = usePreferences();
   const clock = useISTClock();
-  const coords = useMouseCoords(true);
   const [spotlightIndex, setSpotlightIndex] = useState(0);
   const [openCategory, setOpenCategory] = useState<string>(CATEGORY_META[0].id);
 
@@ -50,7 +45,6 @@ export const HomePage: React.FC = () => {
   const [ctaRef, ctaVisible] = useInView<HTMLElement>();
 
   const activeProduct = FLAGSHIP_PRODUCTS[spotlightIndex];
-  const currentPalette = PALETTES.find((p) => p.id === palette) ?? PALETTES[0];
 
   const handlePrev = () => {
     setSpotlightIndex((i) => (i - 1 + FLAGSHIP_PRODUCTS.length) % FLAGSHIP_PRODUCTS.length);
@@ -90,19 +84,19 @@ export const HomePage: React.FC = () => {
   return (
     <div className="overflow-x-clip">
       {/* SECTION 01 — ASYMMETRIC EDITORIAL HERO */}
-      <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 lg:pt-20 pb-12 lg:pb-20">
+      <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 lg:pt-20 pb-12 lg:pb-16">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-10 items-start">
           {/* Left typography-led hero */}
           <div className="lg:col-span-8 flex flex-col justify-between">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-8 pb-4 border-b hairline-border">
-              <span className="font-mono-meta text-[11px]" style={{ color: 'var(--accent)' }}>
+              <span className="font-mono-meta text-[11px]" style={{ color: 'var(--accent-text)' }}>
                 00 / Independent Portfolio
               </span>
               <span
                 className="inline-flex items-center gap-1.5 font-mono-meta text-[11px]"
                 style={{ color: 'var(--muted)' }}
               >
-                <MapPin className="w-3.5 h-3.5" style={{ color: 'var(--secondary)' }} />
+                <MapPin className="w-3.5 h-3.5" style={{ color: 'var(--secondary)' }} aria-hidden="true" />
                 {PROFILE_DATA.location}
               </span>
               <span className="font-mono-meta text-[11px]" style={{ color: 'var(--muted)' }}>
@@ -115,7 +109,7 @@ export const HomePage: React.FC = () => {
                 {PROFILE_DATA.name} — {PROFILE_DATA.roleTags.join(' · ')}
               </p>
               <h1 className="font-display text-4xl sm:text-6xl xl:text-[4.6rem] font-semibold leading-[0.98] tracking-[-0.035em] max-w-4xl">
-                {effectiveProfile.headline}
+                {PROFILE_DATA.headline}
               </h1>
             </div>
 
@@ -123,17 +117,18 @@ export const HomePage: React.FC = () => {
               className="text-base sm:text-lg lg:text-xl leading-relaxed max-w-2xl mb-9"
               style={{ color: 'var(--muted)' }}
             >
-              {effectiveProfile.intro}
+              {PROFILE_DATA.intro}
             </p>
 
+            {/* Primary & Secondary CTAs — consistent height, padding, and border styling */}
             <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-10">
               <Link
                 to="/products"
-                className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-medium transition-opacity hover:opacity-90"
+                className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-medium border border-transparent transition-opacity hover:opacity-90"
                 style={{ backgroundColor: 'var(--text)', color: 'var(--bg)' }}
               >
                 Explore Work
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
               <Link
                 to="/contact"
@@ -145,13 +140,18 @@ export const HomePage: React.FC = () => {
                 }}
               >
                 Start a Conversation
-                <ArrowUpRight className="w-4 h-4" style={{ color: 'var(--accent)' }} />
+                <ArrowUpRight className="w-4 h-4" style={{ color: 'var(--accent-text)' }} aria-hidden="true" />
               </Link>
               <Link
                 to="/resume"
-                className="px-3 py-2 text-xs font-mono-meta editorial-link"
-                style={{ color: 'var(--muted)' }}
+                className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-medium border transition-colors hover:opacity-80"
+                style={{
+                  borderColor: 'var(--border-strong)',
+                  backgroundColor: 'var(--surface)',
+                  color: 'var(--text)',
+                }}
               >
+                <FileText className="w-4 h-4" style={{ color: 'var(--secondary)' }} aria-hidden="true" />
                 View Resume
               </Link>
             </div>
@@ -164,7 +164,7 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          {/* Right art-directed sculptural still life with layered overlapping caption */}
+          {/* Right art-directed sculptural still life */}
           <div className="lg:col-span-4 relative">
             <div
               className="relative border hairline-border overflow-hidden aspect-[3/4] max-w-md lg:max-w-none mx-auto"
@@ -185,7 +185,7 @@ export const HomePage: React.FC = () => {
               />
               <div className="absolute top-4 left-4 right-4 text-white flex items-start justify-between gap-2">
                 <div>
-                  <p className="font-mono-meta text-[10px] opacity-85">Studio Index 2026</p>
+                  <p className="font-mono-meta text-[10px] opacity-90">Studio Index 2026</p>
                   <p className="font-display font-medium text-base leading-tight mt-0.5">
                     Systems &amp; Visual Craft
                   </p>
@@ -198,9 +198,8 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            {/* Clean architectural note strip directly below hero sculpture */}
             <div className="surface-card p-4 relative z-10 mt-3 shadow-sm">
-              <p className="font-mono-meta text-[9px] mb-1" style={{ color: 'var(--accent)' }}>
+              <p className="font-mono-meta text-[9px] mb-1" style={{ color: 'var(--accent-text)' }}>
                 Current Focus
               </p>
               <p className="text-xs leading-snug font-medium">
@@ -211,79 +210,34 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION 02 — LIVE STUDIO DETAILS */}
-      <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pb-12 lg:pb-16">
+      {/* SECTION 02 — STREAMLINED STUDIO BAR (IST Clock & Location Only) */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pb-12 lg:pb-14">
         <div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-px border hairline-border"
-          style={{ backgroundColor: 'var(--border)' }}
+          className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-5 py-3.5 border hairline-border"
+          style={{ backgroundColor: 'var(--surface)' }}
         >
-          {/* Live IST Clock */}
-          <div className="lg:col-span-3 p-5 flex flex-col justify-between" style={{ backgroundColor: 'var(--surface)' }}>
-            <div className="flex items-center justify-between mb-3">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <div className="inline-flex items-center gap-2">
+              <Clock className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-text)' }} aria-hidden="true" />
               <span className="font-mono-meta text-[10px]" style={{ color: 'var(--muted)' }}>
                 Ludhiana · IST
               </span>
-              <Clock className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
-            </div>
-            <div>
-              <p className="font-mono text-2xl sm:text-3xl font-semibold tabular-nums tracking-tight">
+              <span className="font-mono text-sm font-semibold tabular-nums">
                 {clock.time}
-              </p>
-              <p className="font-mono-meta text-[10px] mt-1" style={{ color: 'var(--muted)' }}>
-                {clock.date}
-              </p>
-            </div>
-          </div>
-
-          {/* Smooth Mouse Coordinates */}
-          <div className="lg:col-span-3 p-5 flex flex-col justify-between" style={{ backgroundColor: 'var(--surface)' }}>
-            <div className="flex items-center justify-between mb-3">
-              <span className="font-mono-meta text-[10px]" style={{ color: 'var(--muted)' }}>
-                Cursor Coordinate
               </span>
-              <Crosshair className="w-3.5 h-3.5" style={{ color: 'var(--secondary)' }} />
             </div>
-            <div className="flex items-baseline gap-5">
-              <div>
-                <span className="font-mono-meta text-[9px] block" style={{ color: 'var(--muted)' }}>
-                  Axis X
-                </span>
-                <span className="font-mono text-2xl font-semibold tabular-nums">
-                  {String(coords.x).padStart(4, '0')}
-                </span>
-              </div>
-              <div>
-                <span className="font-mono-meta text-[9px] block" style={{ color: 'var(--muted)' }}>
-                  Axis Y
-                </span>
-                <span className="font-mono text-2xl font-semibold tabular-nums">
-                  {String(coords.y).padStart(4, '0')}
-                </span>
-              </div>
-            </div>
+            <span className="hidden sm:inline font-mono text-[10px]" style={{ color: 'var(--muted)' }}>
+              {clock.date}
+            </span>
           </div>
-
-          {/* Interactive Studio Palette Card */}
-          <div
-            className="sm:col-span-2 lg:col-span-6 p-5 flex flex-col justify-between gap-4"
-            style={{ backgroundColor: 'var(--surface-2)' }}
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <Palette className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
-                <span className="font-mono-meta text-[10px]" style={{ color: 'var(--muted)' }}>
-                  Studio Palette — {currentPalette.name} ({theme})
-                </span>
-              </div>
-              <ThemeToggle showLabel />
-            </div>
-            <PaletteSwitcher inline />
-          </div>
+          <p className="font-mono-meta text-[10px]" style={{ color: 'var(--muted)' }}>
+            {PROFILE_DATA.positioning.split('|').slice(0, 2).map((s) => s.trim()).join(' · ')}
+          </p>
         </div>
       </section>
 
       {/* SECTION 03 — DYNAMIC PORTFOLIO METRICS */}
-      <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pb-16 lg:pb-24">
+      <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pb-14 lg:pb-20">
         <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-b hairline-border divide-y lg:divide-y-0 lg:divide-x divide-[var(--border)]">
           {metrics.map((m) => (
             <Link
@@ -297,7 +251,7 @@ export const HomePage: React.FC = () => {
               <div>
                 <p className="font-medium text-sm flex items-center gap-1.5">
                   {m.label}
-                  <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: 'var(--accent)' }} />
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: 'var(--accent-text)' }} aria-hidden="true" />
                 </p>
                 <p className="font-mono-meta text-[10px] mt-1" style={{ color: 'var(--muted)' }}>
                   {m.sub}
@@ -308,23 +262,27 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION 04 — KINETIC EDITORIAL MARQUEE */}
+      {/* SECTION 04 — SUBTLE KINETIC DIVIDER MARQUEE */}
       <section
-        className="marquee-container border-t border-b hairline-border py-5 overflow-hidden select-none"
-        style={{ backgroundColor: 'var(--surface)' }}
+        className="marquee-container border-t border-b hairline-border py-3 overflow-hidden select-none"
+        style={{ backgroundColor: 'var(--surface-2)' }}
         aria-label="Core studio disciplines"
       >
         <div className="marquee-track">
           {[0, 1].map((dup) => (
-            <div key={dup} className="flex items-center gap-8 pr-8" aria-hidden={dup === 1}>
+            <div key={dup} className="flex items-center gap-6 pr-6" aria-hidden={dup === 1}>
               {MARQUEE_WORDS.map((word) => (
                 <React.Fragment key={`${dup}-${word}`}>
-                  <span className="font-display text-2xl sm:text-4xl font-semibold tracking-[0.06em] whitespace-nowrap opacity-90">
+                  <span
+                    className="font-mono-meta text-xs sm:text-[13px] font-medium tracking-[0.22em] whitespace-nowrap"
+                    style={{ color: 'var(--muted)' }}
+                  >
                     {word}
                   </span>
                   <span
-                    className="w-2 h-2 rotate-45 shrink-0"
-                    style={{ backgroundColor: 'var(--accent)' }}
+                    className="w-1 h-1 rounded-full shrink-0"
+                    style={{ backgroundColor: 'var(--border-strong)' }}
+                    aria-hidden="true"
                   />
                 </React.Fragment>
               ))}
@@ -354,7 +312,7 @@ export const HomePage: React.FC = () => {
                 className="w-10 h-10 flex items-center justify-center border cursor-pointer transition-colors hover:opacity-80"
                 style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--surface)' }}
               >
-                <ArrowLeft className="w-4 h-4" />
+                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               </button>
               <span className="font-mono text-xs px-2 tabular-nums" style={{ color: 'var(--muted)' }}>
                 {String(spotlightIndex + 1).padStart(2, '0')} /{' '}
@@ -367,7 +325,7 @@ export const HomePage: React.FC = () => {
                 className="w-10 h-10 flex items-center justify-center border cursor-pointer transition-colors hover:opacity-80"
                 style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--surface)' }}
               >
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
           }
@@ -379,6 +337,7 @@ export const HomePage: React.FC = () => {
             <button
               type="button"
               onClick={() => openCaseStudy(activeProduct)}
+              aria-label={`Open case study for ${activeProduct.title}`}
               className="w-full text-left block cursor-pointer"
             >
               <ProductArtwork item={activeProduct} variant="hero" />
@@ -387,13 +346,8 @@ export const HomePage: React.FC = () => {
 
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
+              {/* Category badges only — status badge lives solely on the product image corner */}
               <div className="flex flex-wrap items-center gap-2 mb-4">
-                <span
-                  className="font-mono-meta text-[10px] px-2 py-0.5 border"
-                  style={{ borderColor: activeProduct.accentHex, color: activeProduct.accentHex }}
-                >
-                  {activeProduct.status}
-                </span>
                 {activeProduct.categories.map((cat) => (
                   <CategoryBadge key={cat} category={cat} size="xs" />
                 ))}
@@ -434,7 +388,7 @@ export const HomePage: React.FC = () => {
                 className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium cursor-pointer hover:opacity-90"
                 style={{ backgroundColor: 'var(--text)', color: 'var(--bg)' }}
               >
-                <BookOpen className="w-4 h-4" />
+                <BookOpen className="w-4 h-4" aria-hidden="true" />
                 Explore Case Study
               </button>
               {activeProduct.liveUrl ? (
@@ -443,9 +397,9 @@ export const HomePage: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-4 py-3 text-sm font-medium border hover:opacity-80"
-                  style={{ borderColor: activeProduct.accentHex, color: activeProduct.accentHex }}
+                  style={{ borderColor: 'var(--accent)', color: 'var(--accent-text)' }}
                 >
-                  Live Product <ArrowUpRight className="w-4 h-4" />
+                  Live Product <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </a>
               ) : (
                 <Link
@@ -453,7 +407,7 @@ export const HomePage: React.FC = () => {
                   className="inline-flex items-center gap-1.5 px-4 py-3 text-sm font-medium border hover:opacity-80"
                   style={{ borderColor: 'var(--border-strong)', color: 'var(--text)' }}
                 >
-                  All 5 Products <ArrowRight className="w-4 h-4" />
+                  All {FLAGSHIP_PRODUCTS.length} Products <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
               )}
             </div>
@@ -469,6 +423,7 @@ export const HomePage: React.FC = () => {
                 key={prod.id}
                 type="button"
                 onClick={() => setSpotlightIndex(idx)}
+                aria-pressed={active}
                 className="p-3 border text-left cursor-pointer transition-all"
                 style={{
                   backgroundColor: active ? 'var(--surface)' : 'transparent',
@@ -477,7 +432,7 @@ export const HomePage: React.FC = () => {
               >
                 <p
                   className="font-mono-meta text-[9px] mb-1"
-                  style={{ color: active ? prod.accentHex : 'var(--muted)' }}
+                  style={{ color: active ? 'var(--accent-text)' : 'var(--muted)' }}
                 >
                   {prod.code} · {prod.status}
                 </p>
@@ -520,7 +475,7 @@ export const HomePage: React.FC = () => {
                   <div className="flex items-baseline gap-5 sm:gap-8 min-w-0">
                     <span
                       className="font-mono-meta text-sm shrink-0"
-                      style={{ color: isOpen ? 'var(--accent)' : 'var(--muted)' }}
+                      style={{ color: isOpen ? 'var(--accent-text)' : 'var(--muted)' }}
                     >
                       {cat.number}
                     </span>
@@ -544,7 +499,7 @@ export const HomePage: React.FC = () => {
                         transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
                       }}
                     >
-                      <ChevronDown className="w-4 h-4" />
+                      <ChevronDown className="w-4 h-4" aria-hidden="true" />
                     </span>
                   </div>
                 </button>
@@ -562,7 +517,7 @@ export const HomePage: React.FC = () => {
                           style={{ backgroundColor: 'var(--text)', color: 'var(--bg)' }}
                         >
                           Filter {cat.id}
-                          <ArrowRight className="w-3.5 h-3.5" />
+                          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                         </Link>
                         <Link
                           to="/skills-certs"
@@ -573,54 +528,73 @@ export const HomePage: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="lg:col-span-7 grid sm:grid-cols-3 gap-5">
+                    <div className="lg:col-span-7 grid sm:grid-cols-3 gap-6">
+                      {/* SKILLS — explicit interactive underline + micro-arrow */}
                       <div>
-                        <p className="font-mono-meta text-[10px] mb-2.5" style={{ color: 'var(--accent)' }}>
+                        <p className="font-mono-meta text-[10px] mb-3" style={{ color: 'var(--accent-text)' }}>
                           Skills ({catSkills.length})
                         </p>
-                        <ul className="space-y-1.5">
+                        <ul className="space-y-2.5">
                           {catSkills.map((s) => (
                             <li key={s.id}>
                               <Link
                                 to={buildProjectsFilterUrl({ skill: s.name })}
-                                className="text-xs hover:underline leading-snug block"
+                                className="group/link inline-flex items-start gap-1 text-xs leading-snug underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent)] hover:text-[var(--accent-text)] transition-colors"
                               >
-                                {s.name}
+                                <span>{s.name}</span>
+                                <ArrowUpRight
+                                  className="w-3 h-3 shrink-0 mt-0.5 opacity-60 group-hover/link:opacity-100 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-all"
+                                  aria-hidden="true"
+                                />
                               </Link>
                             </li>
                           ))}
                         </ul>
                       </div>
+
+                      {/* CERTIFICATIONS — explicit interactive underline + micro-arrow */}
                       <div>
-                        <p className="font-mono-meta text-[10px] mb-2.5" style={{ color: 'var(--secondary)' }}>
+                        <p className="font-mono-meta text-[10px] mb-3" style={{ color: 'var(--secondary)' }}>
                           Certifications ({catCerts.length})
                         </p>
-                        <ul className="space-y-1.5">
+                        <ul className="space-y-2.5">
                           {catCerts.slice(0, 4).map((c) => (
                             <li key={c.id}>
                               <Link
                                 to={buildProjectsFilterUrl({ cert: c.id })}
-                                className="text-xs hover:underline leading-snug block"
+                                className="group/link inline-flex items-start gap-1 text-xs leading-snug underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent)] hover:text-[var(--accent-text)] transition-colors"
                               >
-                                {c.title}
+                                <span>{c.title}</span>
+                                <ArrowUpRight
+                                  className="w-3 h-3 shrink-0 mt-0.5 opacity-60 group-hover/link:opacity-100 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-all"
+                                  aria-hidden="true"
+                                />
                               </Link>
                             </li>
                           ))}
                         </ul>
                       </div>
+
+                      {/* PRODUCTS / PROJECTS — explicit button/link affordance */}
                       <div>
-                        <p className="font-mono-meta text-[10px] mb-2.5" style={{ color: 'var(--muted)' }}>
+                        <p className="font-mono-meta text-[10px] mb-3" style={{ color: 'var(--muted)' }}>
                           Products / Projects ({catWorks.length})
                         </p>
-                        <ul className="space-y-1.5">
+                        <ul className="space-y-2.5">
                           {catWorks.slice(0, 5).map((w) => (
                             <li key={w.id}>
                               <button
                                 type="button"
                                 onClick={() => openCaseStudy(w)}
-                                className="text-xs text-left hover:underline cursor-pointer leading-snug block"
+                                className="group/link inline-flex items-start gap-1.5 text-xs text-left cursor-pointer leading-snug underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent)] hover:text-[var(--accent-text)] transition-colors"
                               >
-                                {w.code} · {w.shortTitle}
+                                <span>
+                                  {w.code} · {w.shortTitle}
+                                </span>
+                                <ArrowRight
+                                  className="w-3 h-3 shrink-0 mt-0.5 opacity-60 group-hover/link:opacity-100 group-hover/link:translate-x-0.5 transition-all"
+                                  aria-hidden="true"
+                                />
                               </button>
                             </li>
                           ))}
@@ -647,7 +621,7 @@ export const HomePage: React.FC = () => {
           style={{ backgroundColor: 'var(--surface)' }}
         >
           <div className="lg:col-span-8">
-            <p className="font-mono-meta text-xs mb-4" style={{ color: 'var(--accent)' }}>
+            <p className="font-mono-meta text-xs mb-4" style={{ color: 'var(--accent-text)' }}>
               03 / Collaboration &amp; Opportunities
             </p>
             <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-semibold leading-[1.02] tracking-tight mb-5">
@@ -664,7 +638,7 @@ export const HomePage: React.FC = () => {
               style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-contrast)' }}
             >
               Get in Touch
-              <ArrowUpRight className="w-4 h-4" />
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <Link
               to="/resume"

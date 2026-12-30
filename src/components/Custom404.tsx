@@ -4,7 +4,7 @@ import { ArrowLeft, Compass } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export const Custom404: React.FC = () => {
-  useDocumentTitle('404 — Page Not Found | Varun Verma');
+  useDocumentTitle('404 — Page Not Found | Varun Verma', undefined, { noIndex: true });
 
   return (
     <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-20 sm:py-28">

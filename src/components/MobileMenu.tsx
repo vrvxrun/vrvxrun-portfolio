@@ -1,10 +1,7 @@
 import React, { useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
-import { ArrowUpRight, SlidersHorizontal, X } from 'lucide-react';
+import { ArrowUpRight, X } from 'lucide-react';
 import { NAV_ITEMS, PROFILE_DATA } from '../data/portfolioData';
-import { usePreferences } from '../hooks/usePreferences';
-import { PaletteSwitcher } from './PaletteSwitcher';
-import { ThemeToggle } from './ThemeToggle';
 
 interface MobileMenuProps {
   open: boolean;
@@ -12,8 +9,6 @@ interface MobileMenuProps {
 }
 
 export const MobileMenu: React.FC<MobileMenuProps> = ({ open, onClose }) => {
-  const { effectiveProfile, setAdminOpen } = usePreferences();
-
   useEffect(() => {
     if (!open) return;
     const prevOverflow = document.body.style.overflow;
@@ -45,14 +40,14 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ open, onClose }) => {
             className="w-8 h-8 flex items-center justify-center font-display font-bold text-xs"
             style={{ backgroundColor: 'var(--text)', color: 'var(--bg)' }}
           >
-            {effectiveProfile.monogram}
+            {PROFILE_DATA.monogram}
           </span>
           <div>
             <p className="font-display font-semibold text-sm leading-none">
               {PROFILE_DATA.name}
             </p>
             <p className="font-mono-meta text-[10px] mt-1" style={{ color: 'var(--muted)' }}>
-              Studio Navigation
+              Navigation
             </p>
           </div>
         </div>
@@ -82,13 +77,13 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ open, onClose }) => {
                 <div className="flex items-baseline gap-4">
                   <span
                     className="font-mono-meta text-xs"
-                    style={{ color: isActive ? 'var(--accent)' : 'var(--muted)' }}
+                    style={{ color: isActive ? 'var(--accent-text)' : 'var(--muted)' }}
                   >
                     0{idx + 1}
                   </span>
                   <span
                     className="font-display text-3xl sm:text-4xl font-semibold tracking-tight transition-transform group-hover:translate-x-1"
-                    style={{ color: isActive ? 'var(--accent)' : 'var(--text)' }}
+                    style={{ color: isActive ? 'var(--accent-text)' : 'var(--text)' }}
                   >
                     {item.label}
                   </span>
@@ -97,12 +92,12 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ open, onClose }) => {
                   {isActive && (
                     <span
                       className="font-mono-meta text-[10px] px-2 py-0.5 border"
-                      style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
+                      style={{ borderColor: 'var(--accent)', color: 'var(--accent-text)' }}
                     >
                       Active
                     </span>
                   )}
-                  <ArrowUpRight className="w-5 h-5 opacity-40" />
+                  <ArrowUpRight className="w-5 h-5 opacity-45" aria-hidden="true" />
                 </span>
               </>
             )}
@@ -110,35 +105,13 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ open, onClose }) => {
         ))}
       </nav>
 
-      {/* Bottom Controls */}
-      <div className="pt-6 border-t hairline-border space-y-5">
-        <div>
-          <p className="font-mono-meta text-[10px] mb-2.5" style={{ color: 'var(--muted)' }}>
-            Live Colour Palette
-          </p>
-          <PaletteSwitcher inline />
-        </div>
-        <div className="flex items-center justify-between gap-4 flex-wrap">
-          <ThemeToggle showLabel />
-          <button
-            type="button"
-            onClick={() => {
-              onClose();
-              setAdminOpen(true);
-            }}
-            className="inline-flex items-center gap-2 px-3 h-8 border font-mono-meta text-[10px] cursor-pointer"
-            style={{
-              borderColor: 'var(--border)',
-              backgroundColor: 'var(--surface)',
-              color: 'var(--text)',
-            }}
-          >
-            <SlidersHorizontal className="w-3.5 h-3.5" />
-            Studio Editor
-          </button>
-        </div>
+      {/* Bottom Location Metadata */}
+      <div className="pt-6 border-t hairline-border flex items-center justify-between gap-4 flex-wrap">
         <p className="font-mono-meta text-[10px]" style={{ color: 'var(--muted)' }}>
           {PROFILE_DATA.location}
+        </p>
+        <p className="font-mono-meta text-[10px]" style={{ color: 'var(--muted)' }}>
+          {PROFILE_DATA.positioning.split('|')[0].trim()}
         </p>
       </div>
     </div>

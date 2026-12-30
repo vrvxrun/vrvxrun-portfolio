@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /admin
 
-# Replace with your live domain before launch
-Sitemap: https://your-domain.example/sitemap.xml
+Sitemap: https://vrvarun.pages.dev/sitemap.xml

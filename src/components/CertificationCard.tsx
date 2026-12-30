@@ -42,6 +42,17 @@ export const CertificationCard: React.FC<CertificationCardProps> = ({ certificat
           </span>
         </div>
 
+        {certification.imagePath && (
+          <div className="mb-4 overflow-hidden border hairline-border aspect-[16/10]" style={{ backgroundColor: 'var(--surface-2)' }}>
+            <img
+              src={certification.imagePath}
+              alt={`${certification.title} certificate from ${certification.issuer}`}
+              className="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+        )}
+
         <h3 className="font-display text-lg font-semibold leading-snug mb-2">
           {certification.title}
         </h3>
@@ -61,18 +72,31 @@ export const CertificationCard: React.FC<CertificationCardProps> = ({ certificat
         </div>
       </div>
 
-      <div className="pt-4 border-t hairline-border flex items-center justify-between gap-3">
+      <div className="pt-4 border-t hairline-border flex flex-wrap items-center justify-between gap-3">
         <span className="font-mono-meta text-[10px]" style={{ color: 'var(--muted)' }}>
           {linkedWorks.length} linked {linkedWorks.length === 1 ? 'project' : 'projects'}
         </span>
-        <Link
-          to={buildProjectsFilterUrl({ cert: certification.id })}
-          className="inline-flex items-center gap-1.5 text-xs font-medium editorial-link"
-          style={{ color: 'var(--accent)' }}
-        >
-          See Projects
-          <ArrowRight className="w-3.5 h-3.5" />
-        </Link>
+        <div className="flex items-center gap-3">
+          {certification.verificationUrl && (
+            <a
+              href={certification.verificationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-xs font-medium underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent)]"
+              style={{ color: 'var(--text)' }}
+            >
+              Verify
+            </a>
+          )}
+          <Link
+            to={buildProjectsFilterUrl({ cert: certification.id })}
+            className="inline-flex items-center gap-1.5 text-xs font-medium underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent)]"
+            style={{ color: 'var(--accent-text)' }}
+          >
+            See Projects
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </article>
   );

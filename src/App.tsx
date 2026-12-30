@@ -24,12 +24,15 @@ const ResumePage = lazy(() =>
 const ContactPage = lazy(() =>
   import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
 );
+// Unlinked internal data-export route (excluded from Navbar, Footer, CommandPalette, and sitemap.xml)
+const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })));
 
 const PageLoader: React.FC = () => (
   <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-24 flex items-center gap-3">
     <span
       className="w-2.5 h-2.5 rounded-full animate-pulse"
       style={{ backgroundColor: 'var(--accent)' }}
+      aria-hidden="true"
     />
     <span className="font-mono-meta text-xs" style={{ color: 'var(--muted)' }}>
       Loading view…
@@ -52,6 +55,7 @@ export function App() {
                 <Route path="/education" element={<EducationPage />} />
                 <Route path="/resume" element={<ResumePage />} />
                 <Route path="/contact" element={<ContactPage />} />
+                <Route path="/admin" element={<AdminPage />} />
                 <Route path="*" element={<Custom404 />} />
               </Route>
             </Routes>

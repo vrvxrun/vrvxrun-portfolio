@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Copy, Printer, SlidersHorizontal } from 'lucide-react';
+import { Copy, Printer } from 'lucide-react';
 import {
   AMBASSADOR_ROLE,
   CATEGORY_META,
@@ -20,25 +20,20 @@ type ResumeTab = 'full' | 'experience' | 'products' | 'education';
 export const ResumePage: React.FC = () => {
   useDocumentTitle(
     'Resume — Varun Verma | Printable A4 Curriculum Vitae',
-    'Structured, print-ready A4 resume for Varun Verma covering experience, flagship products, skills, certifications, and education.'
+    'Structured, print-ready A4 resume for Varun Verma covering experience, flagship products, skills, certifications, and education.',
+    { canonicalPath: '/resume' }
   );
 
   const [tab, setTab] = useState<ResumeTab>('full');
-  const {
-    effectiveProfile,
-    effectivePrimaryExperience,
-    showToast,
-    setAdminOpen,
-  } = usePreferences();
+  const { showToast } = usePreferences();
 
-  const summaryText = `${PROFILE_DATA.name} — ${PROFILE_DATA.positioning}. Based in ${PROFILE_DATA.location}. ${effectiveProfile.intro}`;
+  const summaryText = `${PROFILE_DATA.name} — ${PROFILE_DATA.positioning}. Based in ${PROFILE_DATA.location}. ${PROFILE_DATA.intro}`;
 
   const handleCopySummary = async () => {
     try {
       await navigator.clipboard.writeText(summaryText);
       showToast('Professional summary copied to clipboard', 'success');
     } catch {
-      // Clipboard fallback
       const area = document.createElement('textarea');
       area.value = summaryText;
       document.body.appendChild(area);
@@ -67,7 +62,7 @@ export const ResumePage: React.FC = () => {
     <div className="max-w-5xl mx-auto px-5 sm:px-8 pt-12 sm:pt-16 pb-16">
       {/* Screen Header Controls */}
       <div className="no-print mb-8">
-        <p className="font-mono-meta text-xs mb-3" style={{ color: 'var(--accent)' }}>
+        <p className="font-mono-meta text-xs mb-3" style={{ color: 'var(--accent-text)' }}>
           Page 06 / Curriculum Vitae
         </p>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -76,7 +71,7 @@ export const ResumePage: React.FC = () => {
               Professional Resume
             </h1>
             <p className="text-sm sm:text-base max-w-xl" style={{ color: 'var(--muted)' }}>
-              Formatted for clean A4 browser printing and PDF export. Edit placeholders via Studio Editor before printing if you want contact details included.
+              Formatted for clean A4 browser printing and PDF export.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -90,21 +85,8 @@ export const ResumePage: React.FC = () => {
                 color: 'var(--text)',
               }}
             >
-              <Copy className="w-3.5 h-3.5" />
+              <Copy className="w-3.5 h-3.5" aria-hidden="true" />
               Copy Summary
-            </button>
-            <button
-              type="button"
-              onClick={() => setAdminOpen(true)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-mono-meta border cursor-pointer hover:opacity-80"
-              style={{
-                borderColor: 'var(--border)',
-                backgroundColor: 'var(--surface-2)',
-                color: 'var(--text)',
-              }}
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              Edit Fields
             </button>
             <button
               type="button"
@@ -112,7 +94,7 @@ export const ResumePage: React.FC = () => {
               className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-mono-meta cursor-pointer hover:opacity-90"
               style={{ backgroundColor: 'var(--text)', color: 'var(--bg)' }}
             >
-              <Printer className="w-3.5 h-3.5" />
+              <Printer className="w-3.5 h-3.5" aria-hidden="true" />
               Print / Save PDF
             </button>
           </div>
@@ -136,7 +118,7 @@ export const ResumePage: React.FC = () => {
                 className="px-4 py-3 text-sm font-medium border-b-2 cursor-pointer transition-colors"
                 style={{
                   borderColor: active ? 'var(--accent)' : 'transparent',
-                  color: active ? 'var(--accent)' : 'var(--muted)',
+                  color: active ? 'var(--accent-text)' : 'var(--muted)',
                 }}
               >
                 {t.label}
@@ -161,15 +143,12 @@ export const ResumePage: React.FC = () => {
             </div>
             <div className="text-xs space-y-1 sm:text-right font-mono" style={{ color: 'var(--muted)' }}>
               <p>{PROFILE_DATA.location}</p>
-              <p>
-                {effectiveProfile.email || 'Email: [Editable placeholder]'}
-              </p>
-              {effectiveProfile.phone && <p>{effectiveProfile.phone}</p>}
-              {(effectiveProfile.linkedinUrl || effectiveProfile.githubUrl) && (
+              {PROFILE_DATA.socialLinks.email && <p>{PROFILE_DATA.socialLinks.email}</p>}
+              {(PROFILE_DATA.socialLinks.linkedin || PROFILE_DATA.socialLinks.github) && (
                 <p>
                   {[
-                    effectiveProfile.linkedinUrl ? 'LinkedIn' : '',
-                    effectiveProfile.githubUrl ? 'GitHub' : '',
+                    PROFILE_DATA.socialLinks.linkedin ? PROFILE_DATA.socialLinks.linkedin.replace(/^https?:\/\//, '') : '',
+                    PROFILE_DATA.socialLinks.github ? PROFILE_DATA.socialLinks.github.replace(/^https?:\/\//, '') : '',
                   ]
                     .filter(Boolean)
                     .join(' · ')}
@@ -178,7 +157,7 @@ export const ResumePage: React.FC = () => {
             </div>
           </div>
           <p className="text-sm leading-relaxed mt-4 max-w-3xl" style={{ color: 'var(--text)' }}>
-            {effectiveProfile.intro}
+            {PROFILE_DATA.intro}
           </p>
         </header>
 
@@ -187,7 +166,7 @@ export const ResumePage: React.FC = () => {
           <section className="space-y-6 print-break-inside-avoid">
             <h3
               className="font-mono-meta text-xs pb-2 border-b hairline-border"
-              style={{ color: 'var(--accent)' }}
+              style={{ color: 'var(--accent-text)' }}
             >
               01 / Experience &amp; Campus Leadership
             </h3>
@@ -195,14 +174,14 @@ export const ResumePage: React.FC = () => {
             <div>
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-1">
                 <h4 className="font-display text-xl font-semibold">
-                  {effectivePrimaryExperience.role} — {effectivePrimaryExperience.organisation}
+                  {primaryExp.role} — {primaryExp.organisation}
                 </h4>
                 <span className="font-mono text-xs shrink-0" style={{ color: 'var(--muted)' }}>
-                  {effectivePrimaryExperience.startDate} – {primaryExp.endDate}
+                  {primaryExp.startDate} – {primaryExp.endDate}
                 </span>
               </div>
               <p className="text-xs font-mono mb-3" style={{ color: 'var(--muted)' }}>
-                {effectivePrimaryExperience.location} · Tools: {primaryExp.tools.join(', ')}
+                {primaryExp.location} · Tools: {primaryExp.tools.join(', ')}
               </p>
               <ul className="list-disc pl-5 space-y-1.5 text-sm leading-relaxed">
                 {primaryExp.responsibilities.map((item) => (
@@ -245,7 +224,7 @@ export const ResumePage: React.FC = () => {
           <section className="space-y-5 print-break-inside-avoid">
             <h3
               className="font-mono-meta text-xs pb-2 border-b hairline-border"
-              style={{ color: 'var(--accent)' }}
+              style={{ color: 'var(--accent-text)' }}
             >
               02 / Flagship Digital Products &amp; Substantive Projects
             </h3>
@@ -296,7 +275,7 @@ export const ResumePage: React.FC = () => {
           <section className="space-y-4 print-break-inside-avoid">
             <h3
               className="font-mono-meta text-xs pb-2 border-b hairline-border"
-              style={{ color: 'var(--accent)' }}
+              style={{ color: 'var(--accent-text)' }}
             >
               03 / Capabilities Matrix (Self-Assessed)
             </h3>
@@ -325,7 +304,7 @@ export const ResumePage: React.FC = () => {
           <section className="space-y-6 print-break-inside-avoid">
             <h3
               className="font-mono-meta text-xs pb-2 border-b hairline-border"
-              style={{ color: 'var(--accent)' }}
+              style={{ color: 'var(--accent-text)' }}
             >
               04 / Education &amp; Certifications
             </h3>

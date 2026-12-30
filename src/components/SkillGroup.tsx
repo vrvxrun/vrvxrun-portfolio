@@ -22,7 +22,7 @@ export const SkillGroup: React.FC<SkillGroupProps> = ({
       <div>
         <div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b hairline-border">
           <div>
-            <span className="font-mono-meta text-[10px]" style={{ color: 'var(--accent)' }}>
+            <span className="font-mono-meta text-[10px]" style={{ color: 'var(--accent-text)' }}>
               {number} / Discipline
             </span>
             <h3 className="font-display text-2xl font-semibold mt-1">{category}</h3>
@@ -58,7 +58,7 @@ export const SkillGroup: React.FC<SkillGroupProps> = ({
                     <div className="flex items-center gap-2 shrink-0">
                       <span
                         className="font-mono text-sm font-semibold tabular-nums"
-                        style={{ color: 'var(--accent)' }}
+                        style={{ color: 'var(--accent-text)' }}
                       >
                         {skill.proficiency}
                       </span>

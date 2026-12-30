@@ -32,9 +32,9 @@ export const ProductArtwork: React.FC<ProductArtworkProps> = ({
       ? 'aspect-[16/9]'
       : 'aspect-[4/3]';
 
-  const photo = IMAGE_MAP[item.imageKey];
+  const photo = item.imagePath || IMAGE_MAP[item.imageKey];
 
-  // Photo-backed art-directed compositions for the 5 Flagship Products
+  // Photo-backed art-directed compositions for Flagship Products or custom public/ images
   if (photo) {
     return (
       <div
@@ -43,7 +43,7 @@ export const ProductArtwork: React.FC<ProductArtworkProps> = ({
       >
         <img
           src={photo}
-          alt={`${item.title} editorial artwork`}
+          alt={`${item.title} — ${item.shortTitle} preview artwork`}
           className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           loading={variant === 'hero' ? 'eager' : 'lazy'}
         />

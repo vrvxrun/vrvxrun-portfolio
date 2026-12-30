@@ -7,7 +7,6 @@ import {
   Mail,
   MapPin,
   Send,
-  SlidersHorizontal,
   Trash2,
 } from 'lucide-react';
 import { PROFILE_DATA } from '../data/portfolioData';
@@ -45,10 +44,11 @@ const STORAGE_KEY = 'vv_contact_submissions';
 export const ContactPage: React.FC = () => {
   useDocumentTitle(
     'Contact — Varun Verma | Start a Conversation',
-    'Get in touch with Varun Verma for employment opportunities, digital product collaborations, AI workflows, and analytical systems.'
+    'Get in touch with Varun Verma for employment opportunities, digital product collaborations, AI workflows, and analytical systems.',
+    { canonicalPath: '/contact' }
   );
 
-  const { effectiveProfile, setAdminOpen, showToast } = usePreferences();
+  const { showToast } = usePreferences();
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [submitting, setSubmitting] = useState(false);
@@ -142,37 +142,48 @@ export const ContactPage: React.FC = () => {
     showToast('Cleared locally saved message previews', 'info');
   };
 
-  const socialChannels = [
-    {
-      label: 'Email',
-      value: effectiveProfile.email,
-      href: effectiveProfile.email ? `mailto:${effectiveProfile.email}` : '',
-      placeholder: 'Configure verified email',
-    },
-    {
-      label: 'LinkedIn',
-      value: effectiveProfile.linkedinUrl,
-      href: effectiveProfile.linkedinUrl,
-      placeholder: 'Add LinkedIn profile URL',
-    },
-    {
-      label: 'GitHub',
-      value: effectiveProfile.githubUrl,
-      href: effectiveProfile.githubUrl,
-      placeholder: 'Add GitHub profile URL',
-    },
-    {
-      label: 'Instagram',
-      value: effectiveProfile.instagramUrl,
-      href: effectiveProfile.instagramUrl,
-      placeholder: 'Add Instagram profile URL',
-    },
-  ];
+  const configuredChannels = [
+    PROFILE_DATA.socialLinks.email
+      ? {
+          label: 'Email',
+          value: PROFILE_DATA.socialLinks.email,
+          href: `mailto:${PROFILE_DATA.socialLinks.email}`,
+          external: false,
+        }
+      : null,
+    PROFILE_DATA.socialLinks.linkedin
+      ? {
+          label: 'LinkedIn',
+          value: PROFILE_DATA.socialLinks.linkedin,
+          href: PROFILE_DATA.socialLinks.linkedin,
+          external: true,
+        }
+      : null,
+    PROFILE_DATA.socialLinks.github
+      ? {
+          label: 'GitHub',
+          value: PROFILE_DATA.socialLinks.github,
+          href: PROFILE_DATA.socialLinks.github,
+          external: true,
+        }
+      : null,
+    PROFILE_DATA.socialLinks.instagram
+      ? {
+          label: 'Instagram',
+          value: PROFILE_DATA.socialLinks.instagram,
+          href: PROFILE_DATA.socialLinks.instagram,
+          external: true,
+        }
+      : null,
+  ].filter(
+    (item): item is { label: string; value: string; href: string; external: boolean } =>
+      Boolean(item)
+  );
 
   return (
     <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-12 sm:pt-16 pb-16">
       <div className="mb-12">
-        <p className="font-mono-meta text-xs mb-3" style={{ color: 'var(--accent)' }}>
+        <p className="font-mono-meta text-xs mb-3" style={{ color: 'var(--accent-text)' }}>
           Page 07 / Studio Correspondence
         </p>
         <h1 className="font-display text-4xl sm:text-6xl font-semibold leading-[0.98] tracking-tight mb-5 max-w-4xl">
@@ -184,7 +195,7 @@ export const ContactPage: React.FC = () => {
       </div>
 
       <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        {/* Left: Editable Channels & Location */}
+        {/* Left: Read-Only Public Channels & Location */}
         <aside className="lg:col-span-5 space-y-6">
           <div className="surface-card p-6 sm:p-8 space-y-6">
             <div>
@@ -192,7 +203,7 @@ export const ContactPage: React.FC = () => {
                 Location &amp; Base
               </p>
               <p className="font-display text-xl font-semibold flex items-center gap-2">
-                <MapPin className="w-4 h-4" style={{ color: 'var(--accent)' }} />
+                <MapPin className="w-4 h-4" style={{ color: 'var(--accent-text)' }} aria-hidden="true" />
                 {PROFILE_DATA.location}
               </p>
               <p className="text-xs mt-1" style={{ color: 'var(--muted)' }}>
@@ -201,52 +212,37 @@ export const ContactPage: React.FC = () => {
             </div>
 
             <div className="pt-5 border-t hairline-border">
-              <div className="flex items-center justify-between gap-2 mb-4">
-                <p className="font-mono-meta text-[10px]" style={{ color: 'var(--muted)' }}>
-                  Direct Channels (Editable)
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setAdminOpen(true)}
-                  className="inline-flex items-center gap-1 font-mono-meta text-[9px] px-2 py-1 border hairline-border cursor-pointer hover:opacity-80"
-                >
-                  <SlidersHorizontal className="w-3 h-3" />
-                  Edit
-                </button>
-              </div>
+              <p className="font-mono-meta text-[10px] mb-4" style={{ color: 'var(--muted)' }}>
+                Direct Channels
+              </p>
 
-              <ul className="divide-y hairline-border">
-                {socialChannels.map((ch) => (
-                  <li key={ch.label} className="py-3 flex items-center justify-between gap-3">
-                    <div>
-                      <p className="font-mono-meta text-[10px]" style={{ color: 'var(--muted)' }}>
-                        {ch.label}
-                      </p>
-                      {ch.href ? (
+              {configuredChannels.length > 0 ? (
+                <ul className="divide-y hairline-border">
+                  {configuredChannels.map((ch) => (
+                    <li key={ch.label} className="py-3 flex items-center justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="font-mono-meta text-[10px]" style={{ color: 'var(--muted)' }}>
+                          {ch.label}
+                        </p>
                         <a
                           href={ch.href}
-                          target={ch.label === 'Email' ? undefined : '_blank'}
-                          rel={ch.label === 'Email' ? undefined : 'noopener noreferrer'}
-                          className="text-sm font-medium inline-flex items-center gap-1 hover:underline break-all"
+                          target={ch.external ? '_blank' : undefined}
+                          rel={ch.external ? 'noopener noreferrer' : undefined}
+                          className="text-sm font-medium inline-flex items-center gap-1 underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent)] break-all"
                         >
                           {ch.value}
-                          <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                          <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         </a>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => setAdminOpen(true)}
-                          className="text-xs cursor-pointer hover:underline"
-                          style={{ color: 'var(--muted)' }}
-                        >
-                          {ch.placeholder}
-                        </button>
-                      )}
-                    </div>
-                    <Mail className="w-4 h-4 shrink-0 opacity-30" />
-                  </li>
-                ))}
-              </ul>
+                      </div>
+                      <Mail className="w-4 h-4 shrink-0 opacity-30" aria-hidden="true" />
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
+                  Use the inquiry form alongside to send a message directly.
+                </p>
+              )}
             </div>
 
             <div
@@ -260,8 +256,7 @@ export const ContactPage: React.FC = () => {
                 <span>Connected to live endpoint via <code>VITE_CONTACT_ENDPOINT</code>.</span>
               ) : (
                 <span>
-                  Local preview fallback active. Set <code>VITE_CONTACT_ENDPOINT</code> in{' '}
-                  <code>.env</code> to connect Formspree, Resend, or a custom API endpoint.
+                  Local preview fallback active. Set <code>VITE_CONTACT_ENDPOINT</code> in your hosting environment to connect Formspree, Resend, or a custom API endpoint.
                 </span>
               )}
             </div>
@@ -271,7 +266,7 @@ export const ContactPage: React.FC = () => {
           {savedMessages.length > 0 && (
             <div className="surface-panel p-5 space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <p className="font-mono-meta text-[10px]" style={{ color: 'var(--accent)' }}>
+                <p className="font-mono-meta text-[10px]" style={{ color: 'var(--accent-text)' }}>
                   Saved Locally ({savedMessages.length})
                 </p>
                 <button
@@ -280,7 +275,7 @@ export const ContactPage: React.FC = () => {
                   className="inline-flex items-center gap-1 font-mono-meta text-[9px] cursor-pointer hover:underline"
                   style={{ color: 'var(--muted)' }}
                 >
-                  <Trash2 className="w-3 h-3" />
+                  <Trash2 className="w-3 h-3" aria-hidden="true" />
                   Clear
                 </button>
               </div>
@@ -328,13 +323,14 @@ export const ContactPage: React.FC = () => {
               }}
             >
               {status.kind === 'error' ? (
-                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-600" />
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-600" aria-hidden="true" />
               ) : (
                 <CheckCircle2
                   className="w-4 h-4 shrink-0 mt-0.5"
                   style={{
-                    color: status.kind === 'success-local' ? 'var(--accent)' : 'var(--secondary)',
+                    color: status.kind === 'success-local' ? 'var(--accent-text)' : 'var(--secondary)',
                   }}
+                  aria-hidden="true"
                 />
               )}
               <div>
@@ -484,12 +480,12 @@ export const ContactPage: React.FC = () => {
             >
               {submitting ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
                   Sending…
                 </>
               ) : (
                 <>
-                  <Send className="w-4 h-4" />
+                  <Send className="w-4 h-4" aria-hidden="true" />
                   {endpoint ? 'Send Inquiry' : 'Save Message Preview'}
                 </>
               )}

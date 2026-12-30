@@ -166,17 +166,30 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           <BookOpen className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
           Case Study
         </button>
-        {project.liveUrl && (
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs font-mono-meta"
-            style={{ color: project.accentHex }}
-          >
-            Live <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
-        )}
+        <div className="flex items-center gap-3">
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-xs font-mono-meta underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent)]"
+              style={{ color: 'var(--text)' }}
+            >
+              Code <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+          )}
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-xs font-mono-meta underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent)]"
+              style={{ color: 'var(--accent-text)' }}
+            >
+              Live <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+          )}
+        </div>
       </div>
     </article>
   );

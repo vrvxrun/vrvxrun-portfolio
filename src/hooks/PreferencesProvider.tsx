@@ -1,32 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { EXPERIENCE_DATA, PALETTES, PROFILE_DATA } from '../data/portfolioData';
-import type {
-  EditableProfileOverrides,
-  PaletteId,
-  PortfolioWorkItem,
-  ThemeMode,
-} from '../types/portfolio';
-import { safeReadRawStorage, safeReadStorage, safeWriteStorage } from './useLocalStorage';
+import { PALETTES } from '../data/portfolioData';
+import type { PaletteId, PortfolioWorkItem, ThemeMode } from '../types/portfolio';
+import { safeReadRawStorage, safeWriteStorage } from './useLocalStorage';
 import {
   PreferencesContext,
   type PreferencesContextValue,
   type ToastState,
 } from './usePreferences';
-
-const DEFAULT_OVERRIDES: EditableProfileOverrides = {
-  monogram: PROFILE_DATA.monogram,
-  headline: PROFILE_DATA.headline,
-  intro: PROFILE_DATA.intro,
-  email: PROFILE_DATA.socialLinks.email,
-  phone: '',
-  linkedinUrl: PROFILE_DATA.socialLinks.linkedin,
-  githubUrl: PROFILE_DATA.socialLinks.github,
-  instagramUrl: PROFILE_DATA.socialLinks.instagram,
-  experienceRole: EXPERIENCE_DATA[0].role,
-  experienceOrg: EXPERIENCE_DATA[0].organisation,
-  experienceLocation: EXPERIENCE_DATA[0].location,
-  experienceStart: EXPERIENCE_DATA[0].startDate,
-};
 
 const VALID_PALETTES: PaletteId[] = ['pine', 'cobalt', 'amber'];
 
@@ -52,12 +32,7 @@ export const PreferencesProvider: React.FC<{ children: React.ReactNode }> = ({ c
   const [theme, setThemeState] = useState<ThemeMode>(getInitialTheme);
   const [toast, setToast] = useState<ToastState | null>(null);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
-  const [adminOpen, setAdminOpen] = useState(false);
   const [activeCaseStudy, setActiveCaseStudy] = useState<PortfolioWorkItem | null>(null);
-  const [overrides, setOverrides] = useState<EditableProfileOverrides>(() => {
-    const saved = safeReadStorage<Partial<EditableProfileOverrides>>('vv_profile_overrides', {});
-    return { ...DEFAULT_OVERRIDES, ...saved };
-  });
 
   useEffect(() => {
     document.documentElement.setAttribute('data-palette', palette);
@@ -114,20 +89,6 @@ export const PreferencesProvider: React.FC<{ children: React.ReactNode }> = ({ c
     setActiveCaseStudy(null);
   }, []);
 
-  const updateOverrides = useCallback((partial: Partial<EditableProfileOverrides>) => {
-    setOverrides((prev) => {
-      const next = { ...prev, ...partial };
-      safeWriteStorage('vv_profile_overrides', next);
-      return next;
-    });
-  }, []);
-
-  const resetOverrides = useCallback(() => {
-    setOverrides(DEFAULT_OVERRIDES);
-    safeWriteStorage('vv_profile_overrides', DEFAULT_OVERRIDES);
-    showToast('Studio profile reset to portfolioData.ts defaults', 'info');
-  }, [showToast]);
-
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -143,38 +104,14 @@ export const PreferencesProvider: React.FC<{ children: React.ReactNode }> = ({ c
         setCommandPaletteOpen((open) => !open);
         return;
       }
-      if (e.key === '/' && !isEditing && !commandPaletteOpen && !activeCaseStudy && !adminOpen) {
+      if (e.key === '/' && !isEditing && !commandPaletteOpen && !activeCaseStudy) {
         e.preventDefault();
         setCommandPaletteOpen(true);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [commandPaletteOpen, activeCaseStudy, adminOpen]);
-
-  const effectiveProfile = useMemo(
-    () => ({
-      monogram: overrides.monogram.trim() || PROFILE_DATA.monogram,
-      headline: overrides.headline.trim() || PROFILE_DATA.headline,
-      intro: overrides.intro.trim() || PROFILE_DATA.intro,
-      email: overrides.email.trim(),
-      phone: overrides.phone.trim(),
-      linkedinUrl: overrides.linkedinUrl.trim(),
-      githubUrl: overrides.githubUrl.trim(),
-      instagramUrl: overrides.instagramUrl.trim(),
-    }),
-    [overrides]
-  );
-
-  const effectivePrimaryExperience = useMemo(
-    () => ({
-      role: overrides.experienceRole.trim() || EXPERIENCE_DATA[0].role,
-      organisation: overrides.experienceOrg.trim() || EXPERIENCE_DATA[0].organisation,
-      location: overrides.experienceLocation.trim() || EXPERIENCE_DATA[0].location,
-      startDate: overrides.experienceStart.trim() || EXPERIENCE_DATA[0].startDate,
-    }),
-    [overrides]
-  );
+  }, [commandPaletteOpen, activeCaseStudy]);
 
   const value = useMemo<PreferencesContextValue>(
     () => ({
@@ -188,16 +125,9 @@ export const PreferencesProvider: React.FC<{ children: React.ReactNode }> = ({ c
       clearToast,
       commandPaletteOpen,
       setCommandPaletteOpen,
-      adminOpen,
-      setAdminOpen,
       activeCaseStudy,
       openCaseStudy,
       closeCaseStudy,
-      overrides,
-      updateOverrides,
-      resetOverrides,
-      effectiveProfile,
-      effectivePrimaryExperience,
     }),
     [
       palette,
@@ -209,15 +139,9 @@ export const PreferencesProvider: React.FC<{ children: React.ReactNode }> = ({ c
       showToast,
       clearToast,
       commandPaletteOpen,
-      adminOpen,
       activeCaseStudy,
       openCaseStudy,
       closeCaseStudy,
-      overrides,
-      updateOverrides,
-      resetOverrides,
-      effectiveProfile,
-      effectivePrimaryExperience,
     ]
   );
 
